@@ -16,7 +16,7 @@ apply plugin: 'maven-publish'
 
 version = '0.1.0'
 group = 'io.github.duckysmacky' // http://maven.apache.org/guides/mini/guide-naming-conventions.html
-archivesBaseName = 'modularmovementsrevived'
+archivesBaseName = 'modular-movements-revived-1.12.2'
 
 sourceCompatibility = targetCompatibility = compileJava.sourceCompatibility = compileJava.targetCompatibility = '1.8' // Need this here so eclipse task generates correctly.
 
