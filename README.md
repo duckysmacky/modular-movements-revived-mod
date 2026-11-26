@@ -1,23 +1,31 @@
 # Modular Movements Revived
 
-Tactical movement for Minecraft 1.12.2 (Forge): sit, slide, crawl and lean.
+![Minecraft 1.12.2](https://img.shields.io/badge/Minecraft-1.12.2-green)
+![Forge](https://img.shields.io/badge/Loader-Forge-orange)
+[![Version](https://img.shields.io/github/v/release/duckysmacky/combat-drones-mod?include_prereleases&label=version)](https://github.com/duckysmacky/combat-drones-mod/releases)
+[![Downloads](https://img.shields.io/github/downloads/duckysmacky/combat-drones-mod/total?label=downloads)](https://github.com/duckysmacky/combat-drones-mod/releases)
+[![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](LICENCE.md)
+
+Tactical movement mod for Minecraft 1.12.2 (Forge): sit, slide, crawl and lean.
 
 > **Modular Movements Revived is an unofficial, community-maintained fork of
-> [ModularMovements](https://github.com/ModularMods/ModularMovements).**
+> [ModularMovements](https://www.curseforge.com/minecraft/mc-mods/modularmovements).**
 > It is not affiliated with or endorsed by the original authors. Please do not
 > report problems with this fork to them.
 
-![Minecraft 1.12.2](https://img.shields.io/badge/Minecraft-1.12.2-green)
-![Forge](https://img.shields.io/badge/Loader-Forge-orange)
-[![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](LICENCE.md)
+## About
 
-## Features
+Modular Movements Revived is a mod that adds tactical-shooter style movement to the game. It is best used in combination with combat mods and made to work with Modular Warfare.
 
-All movements are tactical-shooter style and are tuned in a config file.
+This mod is a modern fork of the original ModularMovements, which sadly doesn't receive any updates anymore. This fork fixes several exiting bugs, adds new features to the mod and will be actively maintained.
 
-- **Sit and slide:** sit down, or slide when you crouch while sprinting.
-- **Crawl:** go prone and crawl through one-block gaps.
-- **Lean:** peek around corners left and right.
+#### Features:
+
+- **Sit and slide:** sit down, or slide when you crouch while sprinting
+- **Crawl:** go prone and crawl through one-block gaps
+- **Lean:** peek around corners left and right (like in Siege)
+
+Everything can be tuned via mod's config file.
 
 ## Installation
 
@@ -37,8 +45,6 @@ Almost all of the code in this repository was written by them.
 | **Hueihuea** | Original author. Credited on the CurseForge page with about 90% of the code. Named as author in the original README. |
 | **Protoxy22** | CurseForge project owner and maintainer of the original GitHub repository. |
 | **SIZ_Stan** | Contributor. |
-
-The original `mcmod.info` lists the authors as `mchhui`, `siz_stan` and `Protoxy`.
 
 Original project links:
 
