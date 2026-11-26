@@ -1,9 +1,9 @@
-package mchhui.modularmovements.tactical.server;
+package io.github.duckysmacky.modularmovementsrevived.tactical.server;
 
 import com.modularwarfare.api.PlayerSnapshotCreateEvent;
 import com.modularwarfare.api.WeaponFireEvent;
 
-import mchhui.modularmovements.tactical.PlayerState;
+import io.github.duckysmacky.modularmovementsrevived.tactical.PlayerState;
 import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.util.math.Vec3d;
 import net.minecraftforge.fml.common.eventhandler.EventPriority;

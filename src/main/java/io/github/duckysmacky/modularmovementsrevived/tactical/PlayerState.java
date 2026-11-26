@@ -1,10 +1,10 @@
-package mchhui.modularmovements.tactical;
+package io.github.duckysmacky.modularmovementsrevived.tactical;
 
 import java.lang.reflect.Field;
 import java.util.concurrent.TimeUnit;
 
-import mchhui.modularmovements.ModularMovements;
-import mchhui.modularmovements.tactical.client.ClientLitener;
+import io.github.duckysmacky.modularmovementsrevived.ModularMovementsRevived;
+import io.github.duckysmacky.modularmovementsrevived.tactical.client.ClientLitener;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.ItemRenderer;
 import net.minecraft.util.EnumHandSide;
@@ -63,15 +63,15 @@ public class PlayerState {
     }
 
     public boolean canSit() {
-        return (System.currentTimeMillis() - this.lastSit > TimeUnit.SECONDS.toMillis((long)ModularMovements.CONFIG.cooldown.sitCooldown));
+        return (System.currentTimeMillis() - this.lastSit > TimeUnit.SECONDS.toMillis((long) ModularMovementsRevived.CONFIG.cooldown.sitCooldown));
     }
 
     public boolean canCrawl() {
-        return (System.currentTimeMillis() - this.lastCrawl > TimeUnit.SECONDS.toMillis((long)ModularMovements.CONFIG.cooldown.crawlCooldown));
+        return (System.currentTimeMillis() - this.lastCrawl > TimeUnit.SECONDS.toMillis((long) ModularMovementsRevived.CONFIG.cooldown.crawlCooldown));
     }
 
     public boolean canProbe() {
-        return (System.currentTimeMillis() - this.lastProbe > TimeUnit.SECONDS.toMillis((long)ModularMovements.CONFIG.cooldown.leanCooldown));
+        return (System.currentTimeMillis() - this.lastProbe > TimeUnit.SECONDS.toMillis((long) ModularMovementsRevived.CONFIG.cooldown.leanCooldown));
     }
 
     public void enableSit() {

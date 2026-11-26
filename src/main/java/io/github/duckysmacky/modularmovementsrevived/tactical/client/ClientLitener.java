@@ -1,4 +1,4 @@
-package mchhui.modularmovements.tactical.client;
+package io.github.duckysmacky.modularmovementsrevived.tactical.client;
 
 import java.lang.reflect.Field;
 import java.lang.reflect.InvocationTargetException;
@@ -6,10 +6,10 @@ import java.util.HashMap;
 import java.util.Map;
 
 import com.modularwarfare.common.guns.ItemGun;
-import mchhui.modularmovements.ModularMovements;
-import mchhui.modularmovements.tactical.PlayerState;
-import mchhui.modularmovements.tactical.network.TacticalHandler;
-import mchhui.modularmovements.tactical.server.ServerListener;
+import io.github.duckysmacky.modularmovementsrevived.ModularMovementsRevived;
+import io.github.duckysmacky.modularmovementsrevived.tactical.PlayerState;
+import io.github.duckysmacky.modularmovementsrevived.tactical.network.TacticalHandler;
+import io.github.duckysmacky.modularmovementsrevived.tactical.server.ServerListener;
 import net.minecraftforge.fml.common.Loader;
 import org.lwjgl.input.Keyboard;
 import org.lwjgl.input.Mouse;
@@ -59,10 +59,10 @@ import net.minecraftforge.fml.relauncher.SideOnly;
 
 @SideOnly(Side.CLIENT)
 public class ClientLitener {
-    public static KeyBinding sit = new KeyBinding("Sit/Sliding", 46, "ModularMovements");
-    public static KeyBinding crawling = new KeyBinding("Crawling", 44, "ModularMovements");
-    public static KeyBinding leftProbe = new KeyBinding("Left Probe", 16, "ModularMovements");
-    public static KeyBinding rightProbe = new KeyBinding("Right Probe", 18, "ModularMovements");
+    public static KeyBinding sit = new KeyBinding("Sit/Sliding", 46, ModularMovementsRevived.MOD_NAME);
+    public static KeyBinding crawling = new KeyBinding("Crawling", 44, ModularMovementsRevived.MOD_NAME);
+    public static KeyBinding leftProbe = new KeyBinding("Left Probe", 16, ModularMovementsRevived.MOD_NAME);
+    public static KeyBinding rightProbe = new KeyBinding("Right Probe", 18, ModularMovementsRevived.MOD_NAME);
 
     public static PlayerState clientPlayerState = new PlayerState.ClientPlayerState();
     public static Map<Integer, PlayerState> ohterPlayerStateMap = new HashMap<Integer, PlayerState>();
@@ -177,12 +177,12 @@ public class ClientLitener {
                                 clientPlayerState.enableSit();
                             }
 
-                            if (Minecraft.getMinecraft().player.isSprinting() && ModularMovements.CONFIG.slide.enable) {
+                            if (Minecraft.getMinecraft().player.isSprinting() && ModularMovementsRevived.CONFIG.slide.enable) {
                                 if (wannaSliding) {
                                     clientPlayerSitMoveAmplifierCharging = 1;
                                 }
                                 clientPlayerSitMoveAmplifierCharged = clientPlayerSitMoveAmplifierCharging;
-                                clientPlayerSitMoveAmplifier = ModularMovements.CONFIG.slide.maxForce;
+                                clientPlayerSitMoveAmplifier = ModularMovementsRevived.CONFIG.slide.maxForce;
                                 clientPlayerSitMoveVec3d = new Vec3d(clientPlayer.posX - clientPlayer.lastTickPosX, 0,
                                         clientPlayer.posZ - clientPlayer.lastTickPosZ).normalize();
                             }
@@ -234,7 +234,7 @@ public class ClientLitener {
             }
         }
 
-        if(ModularMovements.CONFIG.lean.withGunsOnly) {
+        if(ModularMovementsRevived.CONFIG.lean.withGunsOnly) {
             if (Loader.isModLoaded("modularwarfare")) {
                 if (Minecraft.getMinecraft().player.getHeldItemMainhand() != null) {
                     if (!(Minecraft.getMinecraft().player.getHeldItemMainhand().getItem() instanceof ItemGun)) {
@@ -340,14 +340,14 @@ public class ClientLitener {
     }
 
     public static void onMouseMove(MouseHelper mouseHelper) {
-        if (clientPlayerState.probe != 0 && ModularMovements.CONFIG.lean.mouseCorrection) {
+        if (clientPlayerState.probe != 0 && ModularMovementsRevived.CONFIG.lean.mouseCorrection) {
             Vec3d vec = Vec3d.ZERO.addVector(mouseHelper.deltaX, 0, mouseHelper.deltaY);
             vec = vec.rotateYaw((float) (cameraProbeOffset * 10 * Math.PI / 180d));
             mouseHelper.deltaX = Math.round((float) vec.x);
             mouseHelper.deltaY = Math.round((float) vec.z);
         }
-        if (clientPlayerState.isCrawling & ModularMovements.CONFIG.crawl.blockView) {
-            float angle = (float) (ModularMovements.CONFIG.crawl.blockAngle * Math.PI);
+        if (clientPlayerState.isCrawling & ModularMovementsRevived.CONFIG.crawl.blockView) {
+            float angle = (float) (ModularMovementsRevived.CONFIG.crawl.blockAngle * Math.PI);
             if (Math.abs(crawlingMousePosXMove + mouseHelper.deltaX) > angle) {
                 if (mouseHelper.deltaX > 0) {
                     mouseHelper.deltaX = (int)(angle - crawlingMousePosXMove);
@@ -405,7 +405,7 @@ public class ClientLitener {
                 if (entityIn instanceof AbstractClientPlayer) {
                     ItemStack itemstack = ((AbstractClientPlayer) entityIn).getHeldItemMainhand();
                     if (itemstack != ItemStack.EMPTY && !itemstack.isEmpty()) {
-                        if (ModularMovements.mwfEnable) {
+                        if (ModularMovementsRevived.mwfEnable) {
                             if (itemstack.getItem() instanceof BaseItem) {
                                 model.bipedLeftArm.rotateAngleY = 0;
                                 model.bipedRightArm.rotateAngleY = 0;
@@ -640,15 +640,15 @@ public class ClientLitener {
 
             if (!isButtonDown(leftProbe.getKeyCode()) && !isButtonDown(rightProbe.getKeyCode())) {
                 probeKeyLock = false;
-                if (!ModularMovements.CONFIG.lean.autoHold && clientPlayerState.probe != 0) {
+                if (!ModularMovementsRevived.CONFIG.lean.autoHold && clientPlayerState.probe != 0) {
                     clientPlayerState.resetProbe();
                 }
             } else if (isButtonDown(leftProbe.getKeyCode())) {
-                if (!ModularMovements.CONFIG.lean.autoHold && clientPlayerState.probe != -1) {
+                if (!ModularMovementsRevived.CONFIG.lean.autoHold && clientPlayerState.probe != -1) {
                     probeKeyLock = false;
                 }
             } else if (isButtonDown(rightProbe.getKeyCode())) {
-                if (!ModularMovements.CONFIG.lean.autoHold && clientPlayerState.probe != 1) {
+                if (!ModularMovementsRevived.CONFIG.lean.autoHold && clientPlayerState.probe != 1) {
                     probeKeyLock = false;
                 }
             }
@@ -734,7 +734,7 @@ public class ClientLitener {
                             Minecraft.getMinecraft().player
                                     .playSound(SoundEvents.BLOCK_GRASS_HIT,
                                             2 * (float) (clientPlayerSitMoveAmplifier
-                                                    * clientPlayerSitMoveAmplifierCharged / ModularMovements.CONFIG.slide.maxForce),
+                                                    * clientPlayerSitMoveAmplifierCharged / ModularMovementsRevived.CONFIG.slide.maxForce),
                                             0.8f);
                         }
                     }
@@ -744,7 +744,7 @@ public class ClientLitener {
                     clientPlayerSitMoveAmplifier += clientPlayerSitMoveLess;
                 }
                 if (clientPlayerSitMoveAmplifier <= 0) {
-                    if (ModularMovements.CONFIG.sit.autoHold) {
+                    if (ModularMovementsRevived.CONFIG.sit.autoHold) {
                         if (!isButtonDown(sit.getKeyCode())) {
                             clientPlayerState.disableSit();
                         }

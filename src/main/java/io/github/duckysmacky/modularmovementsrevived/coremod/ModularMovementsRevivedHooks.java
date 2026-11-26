@@ -1,7 +1,7 @@
-package mchhui.modularmovements.coremod;
+package io.github.duckysmacky.modularmovementsrevived.coremod;
 
-import mchhui.modularmovements.tactical.server.ServerListener;
-import mchhui.modularmovements.tactical.client.ClientLitener;
+import io.github.duckysmacky.modularmovementsrevived.tactical.server.ServerListener;
+import io.github.duckysmacky.modularmovementsrevived.tactical.client.ClientLitener;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.util.math.AxisAlignedBB;
@@ -9,7 +9,7 @@ import net.minecraft.util.math.Vec3d;
 import net.minecraftforge.fml.common.FMLCommonHandler;
 import net.minecraftforge.fml.relauncher.Side;
 
-public class ModularMovementsHooks {
+public class ModularMovementsRevivedHooks {
 
     public static Vec3d onGetPositionEyes(EntityPlayer player, float partialTicks) {
         Vec3d vec3d;

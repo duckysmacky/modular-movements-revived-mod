@@ -1,16 +1,19 @@
-package mchhui.modularmovements.coremod;
+package io.github.duckysmacky.modularmovementsrevived.coremod;
 
 import java.util.Map;
 
 import net.minecraftforge.fml.relauncher.IFMLLoadingPlugin;
 
 @IFMLLoadingPlugin.SortingIndex(1001)
-@IFMLLoadingPlugin.Name("ModularMovementsPlugin")
-public class ModularMovementsPlugin implements IFMLLoadingPlugin {
+@IFMLLoadingPlugin.Name("Modular Movements Revived")
+public class ModularMovementsRevivedPlugin implements IFMLLoadingPlugin {
 
     @Override
     public String[] getASMTransformerClass() {
-        return new String[] { "mchhui.modularmovements.coremod.minecraft.EntityPlayerSP" ,"mchhui.modularmovements.coremod.minecraft.Entity"};
+        return new String[] {
+            "io.github.duckysmacky.modularmovementsrevived.coremod.minecraft.EntityPlayerSP",
+            "io.github.duckysmacky.modularmovementsrevived.coremod.minecraft.Entity"
+        };
     }
 
     @Override

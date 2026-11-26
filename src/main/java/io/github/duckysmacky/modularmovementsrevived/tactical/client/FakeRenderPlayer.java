@@ -1,9 +1,9 @@
-package mchhui.modularmovements.tactical.client;
+package io.github.duckysmacky.modularmovementsrevived.tactical.client;
 
 import com.modularwarfare.client.model.layers.RenderLayerBackpack;
 import com.modularwarfare.client.model.layers.RenderLayerBody;
 import com.modularwarfare.client.model.layers.RenderLayerHeldGun;
-import mchhui.modularmovements.ModularMovements;
+import io.github.duckysmacky.modularmovementsrevived.ModularMovementsRevived;
 import net.minecraft.client.entity.AbstractClientPlayer;
 import net.minecraft.client.renderer.entity.RenderManager;
 import net.minecraft.client.renderer.entity.RenderPlayer;
@@ -25,7 +25,7 @@ public class FakeRenderPlayer extends RenderPlayer {
                 break;
             }
         }
-        if (ModularMovements.mwfEnable) {
+        if (ModularMovementsRevived.mwfEnable) {
             this.addLayer(new FakeLayerBipedArmor(this));
             this.addLayer(new RenderLayerBackpack(this, this.getMainModel().bipedBodyWear));
             this.addLayer(new RenderLayerBody(this, this.getMainModel().bipedBodyWear));

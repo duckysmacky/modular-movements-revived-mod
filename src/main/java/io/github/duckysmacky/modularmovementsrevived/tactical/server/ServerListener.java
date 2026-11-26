@@ -1,14 +1,12 @@
-package mchhui.modularmovements.tactical.server;
+package io.github.duckysmacky.modularmovementsrevived.tactical.server;
 
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
 import java.util.HashMap;
 import java.util.Map;
 
-import com.modularwarfare.api.PlayerSnapshotCreateEvent;
-
-import mchhui.modularmovements.tactical.PlayerState;
-import mchhui.modularmovements.tactical.network.TacticalHandler;
+import io.github.duckysmacky.modularmovementsrevived.tactical.PlayerState;
+import io.github.duckysmacky.modularmovementsrevived.tactical.network.TacticalHandler;
 import net.minecraft.client.Minecraft;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.player.EntityPlayer;

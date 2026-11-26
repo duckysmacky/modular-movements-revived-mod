@@ -1,10 +1,10 @@
-package mchhui.modularmovements.tactical.client;
+package io.github.duckysmacky.modularmovementsrevived.tactical.client;
 
 import com.modularwarfare.api.GunBobbingEvent;
 import com.modularwarfare.api.PlayerSnapshotCreateEvent;
 import com.modularwarfare.api.RenderBonesEvent;
 
-import mchhui.modularmovements.tactical.PlayerState;
+import io.github.duckysmacky.modularmovementsrevived.tactical.PlayerState;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.util.math.Vec3d;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;

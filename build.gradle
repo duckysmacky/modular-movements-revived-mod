@@ -14,9 +14,9 @@ apply plugin: 'net.minecraftforge.gradle'
 apply plugin: 'eclipse'
 apply plugin: 'maven-publish'
 
-version = '1.1.1f'
-group = 'com.yourname.modid' // http://maven.apache.org/guides/mini/guide-naming-conventions.html
-archivesBaseName = 'modularmovements'
+version = '0.1.0'
+group = 'io.github.duckysmacky' // http://maven.apache.org/guides/mini/guide-naming-conventions.html
+archivesBaseName = 'modularmovementsrevived'
 
 sourceCompatibility = targetCompatibility = compileJava.sourceCompatibility = compileJava.targetCompatibility = '1.8' // Need this here so eclipse task generates correctly.
 
@@ -60,7 +60,7 @@ dependencies {
     // Specify the version of Minecraft to use, If this is any group other then 'net.minecraft' it is assumed
     // that the dep is a ForgeGradle 'patcher' dependency. And it's patches will be applied.
     // The userdev artifact is a special name and will get all sorts of transformations applied to it.
-    minecraft 'net.minecraftforge:forge:1.12.2-14.23.5.2855'
+    minecraft 'net.minecraftforge:forge:1.12.2-14.23.5.2864'
 
     // You may put jars on which you depend on in ./libs or you may define them like so..
     // compile "some.group:artifact:version:classifier"
@@ -79,23 +79,49 @@ dependencies {
     // For more info...
     // http://www.gradle.org/docs/current/userguide/artifact_dependencies_tutorial.html
     // http://www.gradle.org/docs/current/userguide/dependency_management.html
-    compile fileTree(dir: 'libs', include: '*.jar')
+    compileOnly fileTree(dir: 'libs', include: '*.jar')
 
+}
+
+def generatedVersionSources = file("$buildDir/generated/sources/modVersion")
+task generateModVersion {
+    inputs.property 'version', project.version
+    outputs.dir generatedVersionSources
+
+    doLast {
+        def versionFile = new File(generatedVersionSources, 'io/github/duckysmacky/modularmovementsrevived/BuildVersion.java')
+        versionFile.parentFile.mkdirs()
+        versionFile.setText("""package io.github.duckysmacky.modularmovementsrevived;
+
+final class BuildVersion {
+    static final String VERSION = ${groovy.json.JsonOutput.toJson(project.version.toString())};
+}
+""", 'UTF-8')
+    }
+}
+
+sourceSets.main.java.srcDir generatedVersionSources
+compileJava.dependsOn generateModVersion
+
+processResources {
+    inputs.property 'version', project.version
+    filesMatching('mcmod.info') {
+        expand version: project.version
+    }
 }
 
 // Example for how to get properties into the manifest for reading by the runtime..
 jar {
     manifest {
+        from 'src/main/resources/META-INF/MANIFEST.MF'
         attributes([
-            "Specification-Title": "examplemod",
-            "Specification-Vendor": "examplemodsareus",
+            "Specification-Title": "Modular Movements Revived",
+            "Specification-Vendor": "duckysmacky",
             "Specification-Version": "1", // We are version 1 of ourselves
-            "Implementation-Title": project.name,
+            "Implementation-Title": "Modular Movements Revived",
             "Implementation-Version": "${version}",
-            "Implementation-Vendor" :"examplemodsareus",
+            "Implementation-Vendor" :"duckysmacky",
             "Implementation-Timestamp": new Date().format("yyyy-MM-dd'T'HH:mm:ssZ"),
-            "FMLCorePlugin": "mchhui.modularmovements.coremod.ModularMovementsPlugin",
-            "FMLCorePluginContainsFMLMod": true,
             "ForceLoadAsMod": true
         ])
     }
@@ -104,10 +130,12 @@ jar {
 /* Dev build */
 task deobfJar(type: Jar) {
     from sourceSets.main.output
+    manifest.from tasks.jar.manifest
     classifier = 'dev'
 }
 
 task sourcesJar(type: Jar) {
+    dependsOn generateModVersion
     from sourceSets.main.allJava
     classifier = 'sources'
 }
@@ -121,6 +149,7 @@ jar.finalizedBy('reobfJar')
 publishing {
     publications {
         mavenJava(MavenPublication) {
+            artifactId = archivesBaseName
             artifact jar
         }
     }

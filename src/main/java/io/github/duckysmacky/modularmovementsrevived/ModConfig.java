@@ -1,13 +1,12 @@
-package mchhui.modularmovements;
+package io.github.duckysmacky.modularmovementsrevived;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
-import com.google.gson.stream.JsonReader;
 
 import java.io.*;
+import java.nio.charset.StandardCharsets;
 
-public class ModularMovementsConfig {
-
+public class ModConfig {
 
     public Lean lean = new Lean();
     public Slide slide = new Slide();
@@ -43,28 +42,27 @@ public class ModularMovementsConfig {
         public float leanCooldown = 0f;
     }
 
-    public String version = ModularMovements.MOD_VERSION;
+    public String version = ModularMovementsRevived.MOD_VERSION;
 
-    public ModularMovementsConfig(File configFile) {
+    // Gson uses this constructor to keep defaults for fields missing from older configs.
+    private ModConfig() {}
+
+    public ModConfig(File configFile) {
         Gson gson = new GsonBuilder().setPrettyPrinting().create();
+        ModularMovementsRevived.CONFIG = this;
         try {
             if (configFile.exists()) {
-                JsonReader jsonReader = new JsonReader(new FileReader(configFile));
-                ModularMovementsConfig config = gson.fromJson(jsonReader, ModularMovementsConfig.class);
-                System.out.println("Comparing version " + config.version + " to " + ModularMovements.MOD_VERSION);
-                if (config.version == null || !config.version.matches(ModularMovements.MOD_VERSION)) {
-                    try (Writer writer = new OutputStreamWriter(new FileOutputStream(configFile),"UTF-8")) {
-                        gson.toJson(this, writer);
+                try (Reader reader = new InputStreamReader(new FileInputStream(configFile), StandardCharsets.UTF_8)) {
+                    ModConfig config = gson.fromJson(reader, ModConfig.class);
+                    if (config != null) {
+                        config.version = version;
+                        ModularMovementsRevived.CONFIG = config;
                     }
-                    ModularMovements.CONFIG = this;
-                } else {
-                    ModularMovements.CONFIG = config;
                 }
             } else {
-                try (Writer writer = new OutputStreamWriter(new FileOutputStream(configFile),"UTF-8")) {
+                try (Writer writer = new OutputStreamWriter(new FileOutputStream(configFile), StandardCharsets.UTF_8)) {
                     gson.toJson(this, writer);
                 }
-                ModularMovements.CONFIG = this;
             }
         } catch (Exception e) {
             e.printStackTrace();

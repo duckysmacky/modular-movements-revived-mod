@@ -1,10 +1,10 @@
-package mchhui.modularmovements;
+package io.github.duckysmacky.modularmovementsrevived;
 
-import mchhui.modularmovements.network.Handler;
-import mchhui.modularmovements.tactical.client.ClientLitener;
-import mchhui.modularmovements.tactical.client.MWFClientListener;
-import mchhui.modularmovements.tactical.server.MWFServerListener;
-import mchhui.modularmovements.tactical.server.ServerListener;
+import io.github.duckysmacky.modularmovementsrevived.network.Handler;
+import io.github.duckysmacky.modularmovementsrevived.tactical.client.ClientLitener;
+import io.github.duckysmacky.modularmovementsrevived.tactical.client.MWFClientListener;
+import io.github.duckysmacky.modularmovementsrevived.tactical.server.MWFServerListener;
+import io.github.duckysmacky.modularmovementsrevived.tactical.server.ServerListener;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.fml.common.FMLCommonHandler;
 import net.minecraftforge.fml.common.Loader;
@@ -21,8 +21,9 @@ import org.apache.logging.log4j.Logger;
 
 import java.io.File;
 
-@Mod(modid = ModularMovements.MOD_ID)
-public class ModularMovements {
+@Mod(modid = ModularMovementsRevived.MOD_ID, name = ModularMovementsRevived.MOD_NAME,
+        version = ModularMovementsRevived.MOD_VERSION)
+public class ModularMovementsRevived {
     public static boolean enableTactical = true;
 
     @SideOnly(Side.CLIENT)
@@ -31,31 +32,32 @@ public class ModularMovements {
     public static FMLEventChannel channel;
     public static boolean mwfEnable=false;
 
-    public static final String MOD_ID = "modularmovements";
-    public static final String MOD_NAME = "ModularMovements";
-    public static final String MOD_VERSION = "1.1.1f";
+    public static final String MOD_ID = "modularmovementsrevived";
+    public static final String MOD_NAME = "Modular Movements Revived";
+    public static final String MOD_VERSION = BuildVersion.VERSION;
+    public static final String NETWORK_CHANNEL = "mmrevived";
 
-    @Mod.Instance("modularmovements")
-    public static ModularMovements INSTANCE;
+    @Mod.Instance(MOD_ID)
+    public static ModularMovementsRevived INSTANCE;
 
     public static File MOD_DIR;
 
     // Logger
     public static Logger LOGGER;
 
-    public static ModularMovementsConfig CONFIG;
+    public static ModConfig CONFIG;
 
 
     @EventHandler
     public void onPreInit(FMLPreInitializationEvent event) {
         LOGGER = event.getModLog();
         // Creates directory if doesn't exist
-        MOD_DIR = new File(event.getModConfigurationDirectory().getParentFile(), "ModularMovements");
+        MOD_DIR = new File(event.getModConfigurationDirectory().getParentFile(), "modular-movements-revived");
         if (!MOD_DIR.exists()) {
             MOD_DIR.mkdir();
-            LOGGER.info("Created ModularMovements folder.");
+            LOGGER.info("Created {} folder.", MOD_NAME);
         }
-        new ModularMovementsConfig(new File(MOD_DIR, "mod_config.json"));
+        new ModConfig(new File(MOD_DIR, "config.json"));
     }
 
     @EventHandler
@@ -64,7 +66,7 @@ public class ModularMovements {
         if(Loader.isModLoaded("modularwarfare")) {
             mwfEnable=true;
         }
-        channel = NetworkRegistry.INSTANCE.newEventDrivenChannel("modularmovements");
+        channel = NetworkRegistry.INSTANCE.newEventDrivenChannel(NETWORK_CHANNEL);
         channel.register(new Handler());
         if (enableTactical) {
             if (FMLCommonHandler.instance().getSide().isClient()) {

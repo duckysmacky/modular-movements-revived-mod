@@ -1,4 +1,5 @@
 Manifest-Version: 1.0
 FMLCorePluginContainsFMLMod: true
-FMLCorePlugin: mchhui.modularmovements.coremod.ModularMovementsPlugin
+FMLCorePlugin: io.github.duckysmacky.modularmovementsrevived.coremod.
+ ModularMovementsRevivedPlugin
 

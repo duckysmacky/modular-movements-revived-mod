@@ -1,4 +1,4 @@
-package mchhui.modularmovements.coremod.minecraft;
+package io.github.duckysmacky.modularmovementsrevived.coremod.minecraft;
 
 import org.objectweb.asm.*;
 import org.objectweb.asm.Opcodes;
@@ -21,7 +21,7 @@ public class Entity implements IClassTransformer {
                     InsnList list = new InsnList();
                     list.add(new VarInsnNode(Opcodes.ALOAD, 0));
                     list.add(new VarInsnNode(Opcodes.ALOAD, 1));
-                    list.add(new MethodInsnNode(Opcodes.INVOKESTATIC, "mchhui/modularmovements/coremod/ModularMovementsHooks",
+                    list.add(new MethodInsnNode(Opcodes.INVOKESTATIC, "io/github/duckysmacky/modularmovementsrevived/coremod/ModularMovementsRevivedHooks",
                             "getEntityBoundingBox",
                             "(Lnet/minecraft/entity/Entity;Lnet/minecraft/util/math/AxisAlignedBB;)Lnet/minecraft/util/math/AxisAlignedBB;",
                             false));

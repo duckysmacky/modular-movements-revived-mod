@@ -1,6 +1,6 @@
-package mchhui.modularmovements.network;
+package io.github.duckysmacky.modularmovementsrevived.network;
 
-import mchhui.modularmovements.tactical.network.TacticalHandler;
+import io.github.duckysmacky.modularmovementsrevived.tactical.network.TacticalHandler;
 import net.minecraft.network.PacketBuffer;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import net.minecraftforge.fml.common.network.FMLNetworkEvent.ClientCustomPacketEvent;

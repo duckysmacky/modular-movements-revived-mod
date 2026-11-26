@@ -1,4 +1,4 @@
-package mchhui.modularmovements.tactical.client;
+package io.github.duckysmacky.modularmovementsrevived.tactical.client;
 
 import net.minecraft.client.model.ModelPlayer;
 import net.minecraft.entity.Entity;

@@ -1,11 +1,11 @@
-package mchhui.modularmovements.tactical.network;
+package io.github.duckysmacky.modularmovementsrevived.tactical.network;
 
 import io.netty.buffer.Unpooled;
-import mchhui.modularmovements.ModularMovements;
-import mchhui.modularmovements.network.EnumFeatures;
-import mchhui.modularmovements.tactical.PlayerState;
-import mchhui.modularmovements.tactical.client.ClientLitener;
-import mchhui.modularmovements.tactical.server.ServerListener;
+import io.github.duckysmacky.modularmovementsrevived.ModularMovementsRevived;
+import io.github.duckysmacky.modularmovementsrevived.network.EnumFeatures;
+import io.github.duckysmacky.modularmovementsrevived.tactical.PlayerState;
+import io.github.duckysmacky.modularmovementsrevived.tactical.client.ClientLitener;
+import io.github.duckysmacky.modularmovementsrevived.tactical.server.ServerListener;
 import net.minecraft.client.Minecraft;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.EntityPlayerMP;
@@ -48,12 +48,12 @@ public class TacticalHandler {
                 float sitCooldown = buffer.readFloat();
                 float crawlCooldown = buffer.readFloat();
 
-                ModularMovements.CONFIG.lean.withGunsOnly = withGunsOnly;
-                ModularMovements.CONFIG.slide.maxForce = slideMaxForce;
-                ModularMovements.CONFIG.crawl.blockView = blockView;
-                ModularMovements.CONFIG.crawl.blockAngle = blockAngle;
-                ModularMovements.CONFIG.cooldown.sitCooldown = sitCooldown;
-                ModularMovements.CONFIG.cooldown.crawlCooldown = crawlCooldown;
+                ModularMovementsRevived.CONFIG.lean.withGunsOnly = withGunsOnly;
+                ModularMovementsRevived.CONFIG.slide.maxForce = slideMaxForce;
+                ModularMovementsRevived.CONFIG.crawl.blockView = blockView;
+                ModularMovementsRevived.CONFIG.crawl.blockAngle = blockAngle;
+                ModularMovementsRevived.CONFIG.cooldown.sitCooldown = sitCooldown;
+                ModularMovementsRevived.CONFIG.cooldown.crawlCooldown = crawlCooldown;
                 break;
         }
     }
@@ -94,7 +94,7 @@ public class TacticalHandler {
         buffer.writeEnumValue(EnumPacketType.STATE);
         buffer.writeInt(entityPlayer.getEntityId());
         buffer.writeInt(code);
-        ModularMovements.channel.sendToAll(new FMLProxyPacket(buffer, "modularmovements"));
+        ModularMovementsRevived.channel.sendToAll(new FMLProxyPacket(buffer, ModularMovementsRevived.NETWORK_CHANNEL));
     }
 
     public static void sendToServer(int code) {
@@ -102,7 +102,7 @@ public class TacticalHandler {
         buffer.writeEnumValue(EnumFeatures.Tactical);
         buffer.writeEnumValue(EnumPacketType.STATE);
         buffer.writeInt(code);
-        ModularMovements.channel.sendToServer(new FMLProxyPacket(buffer, "modularmovements"));
+        ModularMovementsRevived.channel.sendToServer(new FMLProxyPacket(buffer, ModularMovementsRevived.NETWORK_CHANNEL));
     }
 
     public static void sendStateSettng(EntityPlayerMP entityPlayer, int code) {
@@ -110,14 +110,14 @@ public class TacticalHandler {
         buffer.writeEnumValue(EnumFeatures.Tactical);
         buffer.writeEnumValue(EnumPacketType.SET_STATE);
         buffer.writeInt(code);
-        ModularMovements.channel.sendTo(new FMLProxyPacket(buffer, "modularmovements"), entityPlayer);
+        ModularMovementsRevived.channel.sendTo(new FMLProxyPacket(buffer, ModularMovementsRevived.NETWORK_CHANNEL), entityPlayer);
     }
 
     public static void sendNoFall() {
         PacketBuffer buffer = new PacketBuffer(Unpooled.buffer());
         buffer.writeEnumValue(EnumFeatures.Tactical);
         buffer.writeEnumValue(EnumPacketType.NOFALL);
-        ModularMovements.channel.sendToServer(new FMLProxyPacket(buffer, "modularmovements"));
+        ModularMovementsRevived.channel.sendToServer(new FMLProxyPacket(buffer, ModularMovementsRevived.NETWORK_CHANNEL));
     }
 
     public static void sendNoStep(int time) {
@@ -125,20 +125,20 @@ public class TacticalHandler {
         buffer.writeEnumValue(EnumFeatures.Tactical);
         buffer.writeEnumValue(EnumPacketType.NOSTEP);
         buffer.writeInt(time);
-        ModularMovements.channel.sendToServer(new FMLProxyPacket(buffer, "modularmovements"));
+        ModularMovementsRevived.channel.sendToServer(new FMLProxyPacket(buffer, ModularMovementsRevived.NETWORK_CHANNEL));
     }
 
     public static void sendClientConfig(EntityPlayerMP entityPlayer) {
         PacketBuffer buffer = new PacketBuffer(Unpooled.buffer());
         buffer.writeEnumValue(EnumFeatures.Tactical);
         buffer.writeEnumValue(EnumPacketType.MOD_CONFIG);
-        buffer.writeBoolean(ModularMovements.CONFIG.lean.withGunsOnly);
-        buffer.writeFloat(ModularMovements.CONFIG.slide.maxForce);
-        buffer.writeBoolean(ModularMovements.CONFIG.crawl.blockView);
-        buffer.writeFloat(ModularMovements.CONFIG.crawl.blockAngle);
-        buffer.writeFloat(ModularMovements.CONFIG.cooldown.sitCooldown);
-        buffer.writeFloat(ModularMovements.CONFIG.cooldown.crawlCooldown);
-        ModularMovements.channel.sendTo(new FMLProxyPacket(buffer, "modularmovements"), entityPlayer);
+        buffer.writeBoolean(ModularMovementsRevived.CONFIG.lean.withGunsOnly);
+        buffer.writeFloat(ModularMovementsRevived.CONFIG.slide.maxForce);
+        buffer.writeBoolean(ModularMovementsRevived.CONFIG.crawl.blockView);
+        buffer.writeFloat(ModularMovementsRevived.CONFIG.crawl.blockAngle);
+        buffer.writeFloat(ModularMovementsRevived.CONFIG.cooldown.sitCooldown);
+        buffer.writeFloat(ModularMovementsRevived.CONFIG.cooldown.crawlCooldown);
+        ModularMovementsRevived.channel.sendTo(new FMLProxyPacket(buffer, ModularMovementsRevived.NETWORK_CHANNEL), entityPlayer);
     }
 
     public enum EnumPacketType {

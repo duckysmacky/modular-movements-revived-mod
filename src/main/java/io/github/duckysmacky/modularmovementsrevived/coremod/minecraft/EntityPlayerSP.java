@@ -1,4 +1,4 @@
-package mchhui.modularmovements.coremod.minecraft;
+package io.github.duckysmacky.modularmovementsrevived.coremod.minecraft;
 
 import org.objectweb.asm.*;
 import org.objectweb.asm.Opcodes;
@@ -25,7 +25,7 @@ public class EntityPlayerSP implements IClassTransformer {
             list.add(startLabelNode);
             list.add(new VarInsnNode(Opcodes.ALOAD, 0));
             list.add(new VarInsnNode(Opcodes.FLOAD, 1));
-            list.add(new MethodInsnNode(Opcodes.INVOKESTATIC, "mchhui/modularmovements/coremod/ModularMovementsHooks", "onGetPositionEyes",
+            list.add(new MethodInsnNode(Opcodes.INVOKESTATIC, "io/github/duckysmacky/modularmovementsrevived/coremod/ModularMovementsRevivedHooks", "onGetPositionEyes",
                     "(Lnet/minecraft/entity/player/EntityPlayer;F)Lnet/minecraft/util/math/Vec3d;", false));
             list.add(endLabelNode);
             list.add(new InsnNode(Opcodes.ARETURN));
@@ -45,7 +45,7 @@ public class EntityPlayerSP implements IClassTransformer {
             list.add(startLabelNode);
             list.add(new VarInsnNode(Opcodes.ALOAD, 0));
             list.add(new VarInsnNode(Opcodes.FLOAD, 1));
-            list.add(new MethodInsnNode(Opcodes.INVOKESTATIC, "mchhui/modularmovements/coremod/ModularMovementsHooks", "onGetPositionEyes",
+            list.add(new MethodInsnNode(Opcodes.INVOKESTATIC, "io/github/duckysmacky/modularmovementsrevived/coremod/ModularMovementsRevivedHooks", "onGetPositionEyes",
                     "(Lnet/minecraft/entity/player/EntityPlayer;F)Lnet/minecraft/util/math/Vec3d;", false));
             list.add(endLabelNode);
             list.add(new InsnNode(Opcodes.ARETURN));
