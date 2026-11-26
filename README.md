@@ -2,8 +2,8 @@
 
 ![Minecraft 1.12.2](https://img.shields.io/badge/Minecraft-1.12.2-green)
 ![Forge](https://img.shields.io/badge/Loader-Forge-orange)
-[![Version](https://img.shields.io/github/v/release/duckysmacky/combat-drones-mod?include_prereleases&label=version)](https://github.com/duckysmacky/combat-drones-mod/releases)
-[![Downloads](https://img.shields.io/github/downloads/duckysmacky/combat-drones-mod/total?label=downloads)](https://github.com/duckysmacky/combat-drones-mod/releases)
+[![Version](https://img.shields.io/github/v/release/duckysmacky/modular-movements-revived-mod?include_prereleases&label=version)](https://github.com/duckysmacky/modular-movements-revived-mod/releases)
+[![Downloads](https://img.shields.io/github/downloads/duckysmacky/modular-movements-revived-mod/total?label=downloads)](https://github.com/duckysmacky/modular-movements-revived-mod/releases)
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](LICENCE.md)
 
 Tactical movement mod for Minecraft 1.12.2 (Forge): sit, slide, crawl and lean.
