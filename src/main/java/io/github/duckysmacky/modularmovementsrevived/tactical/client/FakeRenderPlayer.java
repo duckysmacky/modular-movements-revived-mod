@@ -27,7 +27,7 @@ public class FakeRenderPlayer extends RenderPlayer {
         }
 
         this.addLayer(new FakeLayerBipedArmor(this));
-        if (ModularMovements.mwfEnable) {
+        if (ModularMovementsRevived.mwfEnable) {
             this.addLayer(new RenderLayerBackpack(this, this.getMainModel().bipedBodyWear));
             this.addLayer(new RenderLayerBody(this, this.getMainModel().bipedBodyWear));
             this.addLayer(new RenderLayerHeldGun(this));
