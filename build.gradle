@@ -3,9 +3,11 @@ buildscript {
         maven { url = 'https://files.minecraftforge.net/maven' }
         jcenter()
         mavenCentral()
+        maven { url = 'https://plugins.gradle.org/m2/' }
     }
     dependencies {
         classpath 'net.minecraftforge.gradle:ForgeGradle:3.+'
+        classpath 'com.github.jengelman.gradle.plugins:shadow:2.0.4'
     }
 }
         
@@ -13,6 +15,7 @@ apply plugin: 'net.minecraftforge.gradle'
 // Only edit below this line, the above code adds and enables the necessary things for Forge to be setup.
 apply plugin: 'eclipse'
 apply plugin: 'maven-publish'
+apply plugin: 'com.github.johnrengelman.shadow'
 
 version = '1.0.0'
 group = 'io.github.duckysmacky' // http://maven.apache.org/guides/mini/guide-naming-conventions.html
@@ -56,6 +59,11 @@ minecraft {
     }
 }
 
+configurations {
+    shade
+    implementation.extendsFrom shade
+}
+
 dependencies {
     // Specify the version of Minecraft to use, If this is any group other then 'net.minecraft' it is assumed
     // that the dep is a ForgeGradle 'patcher' dependency. And it's patches will be applied.
@@ -80,6 +88,10 @@ dependencies {
     // http://www.gradle.org/docs/current/userguide/artifact_dependencies_tutorial.html
     // http://www.gradle.org/docs/current/userguide/dependency_management.html
     compileOnly fileTree(dir: 'libs', include: '*.jar')
+
+    shade 'com.electronwill.night-config:toml:3.6.7'
+
+    testImplementation 'junit:junit:4.12'
 
 }
 
@@ -112,6 +124,8 @@ processResources {
 
 // Example for how to get properties into the manifest for reading by the runtime..
 jar {
+    classifier = 'slim'
+
     manifest {
         from 'src/main/resources/META-INF/MANIFEST.MF'
         attributes([
@@ -146,6 +160,20 @@ artifacts {
 }
 
 jar.finalizedBy('reobfJar')
+
+shadowJar {
+    classifier = ''
+    configurations = [project.configurations.shade]
+    relocate 'com.electronwill.nightconfig', 'io.github.duckysmacky.modularmovementsrevived.shadow.nightconfig'
+}
+
+reobf {
+    shadowJar {}
+}
+
+shadowJar.finalizedBy('reobfShadowJar')
+build.dependsOn shadowJar
+
 publishing {
     publications {
         mavenJava(MavenPublication) {
