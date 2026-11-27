@@ -13,6 +13,7 @@ import net.minecraftforge.fml.common.Mod.EventHandler;
 import net.minecraftforge.fml.common.event.FMLInitializationEvent;
 import net.minecraftforge.fml.common.event.FMLPostInitializationEvent;
 import net.minecraftforge.fml.common.event.FMLPreInitializationEvent;
+import net.minecraftforge.fml.common.event.FMLServerStartingEvent;
 import net.minecraftforge.fml.common.network.FMLEventChannel;
 import net.minecraftforge.fml.common.network.NetworkRegistry;
 import net.minecraftforge.fml.relauncher.Side;
@@ -40,7 +41,7 @@ public class ModularMovementsRevived {
     @Mod.Instance(MOD_ID)
     public static ModularMovementsRevived INSTANCE;
 
-    public static File MOD_DIR;
+    public static File CONFIG_FILE;
 
     // Logger
     public static Logger LOGGER;
@@ -51,13 +52,19 @@ public class ModularMovementsRevived {
     @EventHandler
     public void onPreInit(FMLPreInitializationEvent event) {
         LOGGER = event.getModLog();
-        // Creates directory if doesn't exist
-        MOD_DIR = new File(event.getModConfigurationDirectory().getParentFile(), "modular-movements-revived");
-        if (!MOD_DIR.exists()) {
-            MOD_DIR.mkdir();
-            LOGGER.info("Created {} folder.", MOD_NAME);
+        CONFIG_FILE = new File(event.getModConfigurationDirectory(), "modular_movement_config.toml");
+
+        try {
+            CONFIG = ModConfig.load(CONFIG_FILE);
+        } catch (Exception e) {
+            LOGGER.error("Failed to load {}, using defaults", CONFIG_FILE, e);
+            CONFIG = new ModConfig();
         }
-        new ModConfig(new File(MOD_DIR, "config.json"));
+    }
+
+    @EventHandler
+    public void onServerStarting(FMLServerStartingEvent event) {
+        event.registerServerCommand(new CommandMMRevived());
     }
 
     @EventHandler

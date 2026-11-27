@@ -19,13 +19,13 @@ Modular Movements Revived is a mod that adds tactical-shooter style movement to 
 
 This mod is a modern fork of the original ModularMovements, which sadly doesn't receive any updates anymore. This fork fixes several exiting bugs, adds new features to the mod and will be actively maintained.
 
-#### Features:
+The mod adds the following movement:
 
 - **Sit and slide:** sit down, or slide when you crouch while sprinting
 - **Crawl:** go prone and crawl through one-block gaps
 - **Lean:** peek around corners left and right (like in Siege)
 
-Everything can be tuned via mod's config file.
+Everything can be tuned via the `modular_movement_config.toml` file. Operators can apply changes without a restart using `/mmrevived reload_config`.
 
 ## Installation
 
