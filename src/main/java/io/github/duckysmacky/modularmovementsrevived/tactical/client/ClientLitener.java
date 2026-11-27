@@ -7,6 +7,7 @@ import java.util.Map;
 
 import com.modularwarfare.common.guns.ItemGun;
 import io.github.duckysmacky.modularmovementsrevived.ModularMovementsRevived;
+import io.github.duckysmacky.modularmovementsrevived.compat.WeaponlibCompat;
 import io.github.duckysmacky.modularmovementsrevived.tactical.PlayerState;
 import io.github.duckysmacky.modularmovementsrevived.tactical.network.TacticalHandler;
 import io.github.duckysmacky.modularmovementsrevived.tactical.server.ServerListener;
@@ -235,15 +236,10 @@ public class ClientLitener {
         }
 
         if(ModularMovementsRevived.CONFIG.lean.withGunsOnly) {
-            if (Loader.isModLoaded("modularwarfare")) {
-                if (Minecraft.getMinecraft().player.getHeldItemMainhand() != null) {
-                    if (!(Minecraft.getMinecraft().player.getHeldItemMainhand().getItem() instanceof ItemGun)) {
-                        return;
-                    }
-                } else {
-                    return;
-                }
-            } else {
+            ItemStack held = Minecraft.getMinecraft().player.getHeldItemMainhand();
+            boolean isMwfGun = Loader.isModLoaded("modularwarfare") && held.getItem() instanceof ItemGun;
+
+            if (!isMwfGun && !WeaponlibCompat.isWeapon(held)) {
                 return;
             }
         }
@@ -283,8 +279,7 @@ public class ClientLitener {
         }
 
         if (offest != 0) {
-            return vec3d.add(new Vec3d(offest * -0.6, 0, 0)
-                    .rotateYaw((float) (-Minecraft.getMinecraft().player.rotationYaw * Math.PI / 180f)));
+            return vec3d.add(PlayerState.leanVector(offest, player.rotationYaw, 0.6));
         }
         return vec3d;
     }
@@ -880,8 +875,7 @@ public class ClientLitener {
             if (ohterPlayerStateMap.containsKey(entity.getEntityId())) {
                 PlayerState state = ohterPlayerStateMap.get(entity.getEntityId());
                 if (state.probeOffset != 0) {
-                    Vec3d vec3d = Vec3d.ZERO.addVector(state.probeOffset * -0.5, 0, 0)
-                            .rotateYaw(entity.rotationYaw * 3.14f / 180);
+                    Vec3d vec3d = PlayerState.leanVector(state.probeOffset, entity.rotationYaw, 0.5);
                     return new AxisAlignedBB(bb.minX + vec3d.x, bb.minY, bb.minZ + vec3d.z, bb.maxX + vec3d.x, bb.maxY,
                             bb.maxZ + vec3d.z);
                 }

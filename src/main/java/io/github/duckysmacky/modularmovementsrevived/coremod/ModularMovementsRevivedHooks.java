@@ -1,8 +1,10 @@
 package io.github.duckysmacky.modularmovementsrevived.coremod;
 
+import io.github.duckysmacky.modularmovementsrevived.tactical.PlayerState;
 import io.github.duckysmacky.modularmovementsrevived.tactical.server.ServerListener;
 import io.github.duckysmacky.modularmovementsrevived.tactical.client.ClientLitener;
 import net.minecraft.entity.Entity;
+import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.util.math.AxisAlignedBB;
 import net.minecraft.util.math.Vec3d;
@@ -33,10 +35,43 @@ public class ModularMovementsRevivedHooks {
 
     public static AxisAlignedBB getEntityBoundingBox(Entity entity,AxisAlignedBB bb)
     {
-        AxisAlignedBB client= ClientLitener.getEntityBoundingBox(entity, bb);
-        if(client!=bb) {
-            return client;
+        // ClientLitener does not exist on a dedicated server
+        if (entity.world == null || !entity.world.isRemote) {
+            return bb;
         }
-        return bb;
+        return ClientLitener.getEntityBoundingBox(entity, bb);
+    }
+
+    /**
+     * Moves a weaponlib projectile fired by a leaning player to the leaned eye position
+     */
+    public static void onProjectilePositioned(Entity projectile, EntityLivingBase thrower) {
+        if (projectile.world.isRemote || !(thrower instanceof EntityPlayer)) {
+            return;
+        }
+
+        float offset = (float) ServerListener.getCameraProbeOffset(thrower.getEntityId());
+        if (offset != 0) {
+            Vec3d lean = PlayerState.leanVector(offset, thrower.rotationYaw, 0.6);
+            projectile.setPosition(projectile.posX + lean.x, projectile.posY, projectile.posZ + lean.z);
+        }
+    }
+
+    /**
+     * Server-side hitbox of a leaning player, used by weaponlib projectile hit tests
+     */
+    public static AxisAlignedBB getLeanHitbox(Entity entity) {
+        AxisAlignedBB bb = entity.getEntityBoundingBox();
+        if (entity.world.isRemote || !(entity instanceof EntityPlayer)) {
+            return bb;
+        }
+
+        float offset = (float) ServerListener.getCameraProbeOffset(entity.getEntityId());
+        if (offset == 0) {
+            return bb;
+        }
+
+        Vec3d lean = PlayerState.leanVector(offset, entity.rotationYaw, 0.5);
+        return bb.offset(lean.x, 0, lean.z);
     }
 }

@@ -12,7 +12,8 @@ public class ModularMovementsRevivedPlugin implements IFMLLoadingPlugin {
     public String[] getASMTransformerClass() {
         return new String[] {
             "io.github.duckysmacky.modularmovementsrevived.coremod.minecraft.EntityPlayerSP",
-            "io.github.duckysmacky.modularmovementsrevived.coremod.minecraft.Entity"
+            "io.github.duckysmacky.modularmovementsrevived.coremod.minecraft.Entity",
+            "io.github.duckysmacky.modularmovementsrevived.coremod.weaponlib.WeaponlibTransformer"
         };
     }
 

@@ -4,10 +4,12 @@ import java.lang.reflect.Field;
 import java.util.concurrent.TimeUnit;
 
 import io.github.duckysmacky.modularmovementsrevived.ModularMovementsRevived;
+import io.github.duckysmacky.modularmovementsrevived.compat.WeaponlibCompat;
 import io.github.duckysmacky.modularmovementsrevived.tactical.client.ClientLitener;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.ItemRenderer;
 import net.minecraft.util.EnumHandSide;
+import net.minecraft.util.math.Vec3d;
 import net.minecraftforge.fml.relauncher.ReflectionHelper;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
@@ -56,6 +58,13 @@ public class PlayerState {
                 probeOffset -= 0.1 * amplifer;
             }
         }
+    }
+
+    /**
+     * Sideways shift of a leaning player, {@code distance} blocks at full lean
+     */
+    public static Vec3d leanVector(float probeOffset, float yaw, double distance) {
+        return new Vec3d(probeOffset * -distance, 0, 0).rotateYaw((float) (-yaw * Math.PI / 180));
     }
 
     public boolean isStanding() {
@@ -163,7 +172,8 @@ public class PlayerState {
 
         public void leftProbe() {
             super.leftProbe();
-            if (Minecraft.getMinecraft().player.getPrimaryHand() != EnumHandSide.LEFT) {
+            // weaponlib guns only render properly in the right hand
+            if (!WeaponlibCompat.isLoaded() && Minecraft.getMinecraft().player.getPrimaryHand() != EnumHandSide.LEFT) {
                 Minecraft.getMinecraft().player.setPrimaryHand(EnumHandSide.LEFT);
                 updateEquippedItem();
             }
@@ -171,7 +181,8 @@ public class PlayerState {
 
         public void rightProbe() {
             super.rightProbe();
-            if (Minecraft.getMinecraft().player.getPrimaryHand() != EnumHandSide.RIGHT) {
+            // weaponlib guns only render properly in the right hand
+            if (!WeaponlibCompat.isLoaded() && Minecraft.getMinecraft().player.getPrimaryHand() != EnumHandSide.RIGHT) {
                 Minecraft.getMinecraft().player.setPrimaryHand(EnumHandSide.RIGHT);
                 updateEquippedItem();
             }
