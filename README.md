@@ -3,7 +3,8 @@
 ![Minecraft 1.12.2](https://img.shields.io/badge/Minecraft-1.12.2-green)
 ![Forge](https://img.shields.io/badge/Loader-Forge-orange)
 [![Version](https://img.shields.io/github/v/release/duckysmacky/modular-movements-revived-mod?include_prereleases&label=version)](https://github.com/duckysmacky/modular-movements-revived-mod/releases)
-[![Downloads](https://img.shields.io/github/downloads/duckysmacky/modular-movements-revived-mod/total?label=downloads)](https://github.com/duckysmacky/modular-movements-revived-mod/releases)
+[![CurseForge](https://img.shields.io/curseforge/dt/1832990?logo=curseforge&label=CurseForge&color=F16436)](https://www.curseforge.com/minecraft/mc-mods/modular-movements-revived)
+[![Modrinth](https://img.shields.io/modrinth/dt/modular-movements-revived?logo=modrinth&label=Modrinth&color=00AF5C)](https://modrinth.com/mod/modular-movements-revived)
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](LICENCE.md)
 
 Tactical movement mod for Minecraft 1.12.2 (Forge): sit, slide, crawl and lean.
@@ -27,11 +28,12 @@ The mod adds the following movement:
 
 Everything can be tuned via the `modular_movement_config.toml` file. Operators can apply changes without a restart using `/mmrevived reload_config`.
 
-## Installation
+## Install
 
-1. Install Minecraft Forge for 1.12.2.
-2. Download the latest jar from the [Releases](https://github.com/duckysmacky/modular-movements-revived-mod/releases) page.
-3. Put it in your `mods` folder.
+You can download the latest version of the mod from the mod's official pages:
+
+- [CurseForge](https://www.curseforge.com/minecraft/mc-mods/modular-movements-revived)
+- [Modrinth](https://modrinth.com/mod/modular-movements-revived)
 
 The mod needs to be installed on both client and server.
 
