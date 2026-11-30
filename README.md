@@ -37,6 +37,17 @@ You can download the latest version of the mod from the mod's official pages:
 
 The mod needs to be installed on both client and server.
 
+## Compatibility with other mods
+
+This section describes the known incompatible, compatible and mods with functional intergraion
+
+- **Modular Warfare**: first-class intergraion, as the original mod was written to be used together with this mod from the start
+- **Vic's Modern Warfare** and **Modern Warfare Cubed**: full intergraion, with proper hitbox adjustments, weapon leaning and correct bullet sources and hits *(since v1.1.0)*
+- **Mo'Bends**: full support, custom animations for sitting and crawling *(since v1.2.0)*
+- **Aqua Acrobatics**: proper support, correctly applies hitboxes *(since v1.2.0)*
+
+If you are having compatibility issues with some other mod - let me know! You can either leave a comment on mod's page on CurseForge or Modrinth, or *even better* [create an issue on the Github page](https://github.com/duckysmacky/modular-movements-revived-mod/issues) for a faster fix
+
 ## Credits and attribution
 
 This project would not exist without the people who built the original mod.
