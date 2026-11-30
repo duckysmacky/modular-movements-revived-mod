@@ -17,7 +17,7 @@ apply plugin: 'eclipse'
 apply plugin: 'maven-publish'
 apply plugin: 'com.github.johnrengelman.shadow'
 
-version = '1.1.0'
+version = '1.2.0'
 group = 'io.github.duckysmacky' // http://maven.apache.org/guides/mini/guide-naming-conventions.html
 archivesBaseName = 'modular-movements-revived-1.12.2'
 

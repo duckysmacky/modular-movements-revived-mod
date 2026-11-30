@@ -1,3 +1,14 @@
+## v1.2.0
+
+#### Added
+
+- Added Mo'Bends support. Sitting uses existing Mo'Bends animation for sitting and crawling uses a custom Mo'Bends animation.
+
+#### Fixed
+
+- Fixed camera eye height jumping when Aqua Acrobatics is installed.
+- Fixed player size not restoring after crawling when Aqua Acrobatics is installed.
+
 ## v1.1.0
 
 #### Added
