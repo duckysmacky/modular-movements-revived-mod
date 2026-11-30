@@ -155,6 +155,16 @@ task deobfJar(type: Jar) {
     classifier = 'dev'
 }
 
+// Runtime AT for third-party mods in run/mods, whose SRG-named AT rules do not match in dev
+task devAtJar(type: Jar) {
+    archiveName = 'zz-dev-at.jar'
+    destinationDir = file('run/mods')
+    from('dev_at.cfg') { into 'META-INF' }
+    manifest.attributes('FMLAT': 'dev_at.cfg')
+}
+
+tasks.matching { it.name == 'prepareRunClient' }.all { it.dependsOn devAtJar }
+
 task sourcesJar(type: Jar) {
     dependsOn generateModVersion
     from sourceSets.main.allJava
