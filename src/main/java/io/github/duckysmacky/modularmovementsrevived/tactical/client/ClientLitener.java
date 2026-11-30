@@ -503,25 +503,6 @@ public class ClientLitener {
             }
         }
 
-        EntityPlayer player = Minecraft.getMinecraft().player;
-        if (clientPlayerState.isSitting) {
-            if (player.eyeHeight != 1.1f) {
-                cameraOffsetY = player.eyeHeight - 1.1f;
-                player.eyeHeight = 1.1f;
-            }
-        } else if (clientPlayerState.isCrawling) {
-            if (player.eyeHeight != 0.4f) {
-                cameraOffsetY = player.eyeHeight - 0.4f;
-                player.eyeHeight = 0.4f;
-            }
-        } else if (player.eyeHeight == 0.4f) {
-            cameraOffsetY = player.eyeHeight - player.getDefaultEyeHeight();
-            player.eyeHeight = player.getDefaultEyeHeight();
-        } else if (player.eyeHeight == 1.1f) {
-            cameraOffsetY = player.eyeHeight - player.getDefaultEyeHeight();
-            player.eyeHeight = player.getDefaultEyeHeight();
-        }
-
         double amplifer = (Minecraft.getSystemTime() - lastSyncTime) * (60 / 1000d);
         lastSyncTime = Minecraft.getSystemTime();
         if (clientPlayerState.probe == -1) {
@@ -756,6 +737,26 @@ public class ClientLitener {
             }
             return;
         }
+
+        // Updated in the post tick, so Aqua Acrobatics picks up the new eye height in the same tick
+        EntityPlayer player = event.player;
+        float eyeHeight = player.eyeHeight;
+        if (clientPlayerState.isSitting) {
+            eyeHeight = 1.1f;
+        } else if (clientPlayerState.isCrawling) {
+            eyeHeight = 0.4f;
+        } else if (eyeHeight == 0.4f || eyeHeight == 1.1f) {
+            eyeHeight = player.getDefaultEyeHeight();
+        }
+
+        if (eyeHeight != player.eyeHeight) {
+            // Aqua Acrobatics smooths the camera eye height itself
+            if (!AquaAcrobaticsCompat.isLoaded()) {
+                cameraOffsetY = player.eyeHeight - eyeHeight;
+            }
+            player.eyeHeight = eyeHeight;
+        }
+
         float f = event.player.width;
         float f1 = event.player.height;
         if (clientPlayerState.isSitting) {
