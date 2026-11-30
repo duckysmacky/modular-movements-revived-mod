@@ -23,7 +23,7 @@ import org.apache.logging.log4j.Logger;
 import java.io.File;
 
 @Mod(modid = ModularMovementsRevived.MOD_ID, name = ModularMovementsRevived.MOD_NAME,
-        version = ModularMovementsRevived.MOD_VERSION)
+        version = ModularMovementsRevived.MOD_VERSION, dependencies = "after:aquaacrobatics;before:mobends")
 public class ModularMovementsRevived {
     public static boolean enableTactical = true;
 

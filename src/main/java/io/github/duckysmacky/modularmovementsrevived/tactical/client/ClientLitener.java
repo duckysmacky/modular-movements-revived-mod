@@ -9,7 +9,9 @@ import com.fuzs.aquaacrobatics.entity.EntitySize;
 import com.modularwarfare.common.guns.ItemGun;
 import io.github.duckysmacky.modularmovementsrevived.ModularMovementsRevived;
 import io.github.duckysmacky.modularmovementsrevived.compat.AquaAcrobaticsCompat;
+import io.github.duckysmacky.modularmovementsrevived.compat.MoBendsCompat;
 import io.github.duckysmacky.modularmovementsrevived.compat.WeaponlibCompat;
+import io.github.duckysmacky.modularmovementsrevived.compat.mobends.MoBendsIntegration;
 import io.github.duckysmacky.modularmovementsrevived.tactical.PlayerState;
 import io.github.duckysmacky.modularmovementsrevived.tactical.network.TacticalHandler;
 import io.github.duckysmacky.modularmovementsrevived.tactical.server.ServerListener;
@@ -133,6 +135,10 @@ public class ClientLitener {
     }
 
     public void onFMLInitPost(FMLPostInitializationEvent event) {
+        if (MoBendsCompat.isLoaded()) {
+            MoBendsIntegration.register();
+        }
+
         Field field = ReflectionHelper.findField(RenderManager.class, "skinMap", "field_178636_l");
         try {
             Map<String, RenderPlayer> skinMap = (Map<String, RenderPlayer>) field
@@ -288,6 +294,12 @@ public class ClientLitener {
 
     public static boolean applyRotations(RenderLivingBase renderer, EntityLivingBase entityLiving, float p_77043_2_,
             float rotationYaw, float partialTicks) {
+        if (MoBendsCompat.isLoaded() && MoBendsCompat.isCrawling(entityLiving)
+                && MoBendsIntegration.isAnimated(renderer, entityLiving)) {
+            // Mo'Bends lays the model down with its crawl animation
+            return false;
+        }
+
         if (entityLiving == Minecraft.getMinecraft().player && entityLiving.isEntityAlive()) {
             if (clientPlayerState.isSitting) {
                 GlStateManager.translate(0, -0.5, 0);

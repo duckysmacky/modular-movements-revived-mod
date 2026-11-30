@@ -4,6 +4,8 @@ import com.modularwarfare.client.model.layers.RenderLayerBackpack;
 import com.modularwarfare.client.model.layers.RenderLayerBody;
 import com.modularwarfare.client.model.layers.RenderLayerHeldGun;
 import io.github.duckysmacky.modularmovementsrevived.ModularMovementsRevived;
+import io.github.duckysmacky.modularmovementsrevived.compat.MoBendsCompat;
+import io.github.duckysmacky.modularmovementsrevived.compat.mobends.MoBendsIntegration;
 import net.minecraft.client.entity.AbstractClientPlayer;
 import net.minecraft.client.renderer.entity.RenderManager;
 import net.minecraft.client.renderer.entity.RenderPlayer;
@@ -44,6 +46,10 @@ public class FakeRenderPlayer extends RenderPlayer {
             return;
         }
         super.applyRotations(entityLiving, p_77043_2_, rotationYaw, partialTicks);
+
+        if (MoBendsCompat.isLoaded() && MoBendsCompat.isCrawling(entityLiving)) {
+            MoBendsIntegration.applyCrawlOffset(this, entityLiving);
+        }
     }
 
 }

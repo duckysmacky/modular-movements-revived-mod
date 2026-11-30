@@ -27,4 +27,8 @@ public class AquaAcrobaticsCompat {
         IPlayerResizeable resizeable = (IPlayerResizeable) player;
         return resizeable.getSize(resizeable.getPose());
     }
+
+    public static boolean isActuallySwimming(EntityPlayer player) {
+        return ((IPlayerResizeable) player).isActuallySwimming();
+    }
 }
