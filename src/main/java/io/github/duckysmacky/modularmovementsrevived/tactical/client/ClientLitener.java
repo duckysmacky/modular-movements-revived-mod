@@ -5,8 +5,10 @@ import java.lang.reflect.InvocationTargetException;
 import java.util.HashMap;
 import java.util.Map;
 
+import com.fuzs.aquaacrobatics.entity.EntitySize;
 import com.modularwarfare.common.guns.ItemGun;
 import io.github.duckysmacky.modularmovementsrevived.ModularMovementsRevived;
+import io.github.duckysmacky.modularmovementsrevived.compat.AquaAcrobaticsCompat;
 import io.github.duckysmacky.modularmovementsrevived.compat.WeaponlibCompat;
 import io.github.duckysmacky.modularmovementsrevived.tactical.PlayerState;
 import io.github.duckysmacky.modularmovementsrevived.tactical.network.TacticalHandler;
@@ -760,6 +762,11 @@ public class ClientLitener {
             f1 = 1.2f;
         } else if (clientPlayerState.isCrawling) {
             f1 = 0.5f;
+        } else if (AquaAcrobaticsCompat.isLoaded() && (f1 == 1.2f || f1 == 0.5f)) {
+            // Aqua Acrobatics cancels vanilla updateSize, so the sit/crawl size has to be undone here
+            EntitySize size = AquaAcrobaticsCompat.getPoseSize(event.player);
+            f = size.width;
+            f1 = size.height;
         }
         if (f != event.player.width || f1 != event.player.height) {
             AxisAlignedBB axisalignedbb = event.player.getEntityBoundingBox();
